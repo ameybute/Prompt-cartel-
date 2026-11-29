@@ -1,0 +1,83 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..aacebba 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -55,6 +55,7 @@ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
++from .types import Duration as Duration
+ from .types import DateTime as DateTime
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..084231f 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -8,7 +8,9 @@ import stat
+ import sys
+ import typing as t
+ import uuid
++import re
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -1430,6 +1432,56 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
+ 
++class Duration(ParamType[timedelta]):
++    """Converts a human-friendly duration such as ``1h30m`` into a
++    :class:`datetime.timedelta`.
++
++    A duration is one or more ``<integer><unit>`` parts. The units are ``d``
++    (days), ``h`` (hours), ``m`` (minutes), ``s`` (seconds) and ``ms``
++    (milliseconds). Each unit may appear at most once, in any order, and
++    whitespace between the parts is allowed. Units are case-insensitive.
++    """
++
++    name = "duration"
++
++    _full = re.compile(r"\s*(?:\d+\s*(?:ms|d|h|m|s)\s*)+", re.IGNORECASE)
++    _part = re.compile(r"(\d+)\s*(ms|d|h|m|s)", re.IGNORECASE)
++    _units = {
++        "d": "days",
++        "h": "hours",
++        "m": "minutes",
++        "s": "seconds",
++        "ms": "milliseconds",
++    }
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        text = str(value)
++        invalid = _("{value!r} is not a valid duration.").format(value=text)
++
++        if not self._full.fullmatch(text):
++            self.fail(invalid, param, ctx)
++
++        amounts: dict[str, int] = {}
++
++        for number, unit in self._part.findall(text):
++            key = self._units[unit.lower()]
++
++            if key in amounts:
++                self.fail(invalid, param, ctx)
++
++            amounts[key] = int(number)
++
++        return timedelta(**amounts)
++
++    def __repr__(self) -> str:
++        return "Duration()"
++
++
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]
+     default: str
