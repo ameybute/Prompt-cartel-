@@ -1,0 +1,11 @@
+{
+  "task": "click-task-1",
+  "time": "20261129-213410",
+  "problems": [
+    "nop: no reward (environment crash, see nop.log)",
+    "oracle: no reward (environment crash, see oracle.log)"
+  ],
+  "nop": null,
+  "oracle": null,
+  "valid": false
+}

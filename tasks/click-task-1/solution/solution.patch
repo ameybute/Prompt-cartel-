@@ -1,0 +1,62 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..f7543a3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -55,6 +55,7 @@ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
++from .types import CommaSeparated as CommaSeparated
+ from .types import DateTime as DateTime
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..b40799a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1430,6 +1430,45 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
+ 
++class CommaSeparated(ParamType[list[t.Any]]):
++    """Splits a single value into a list on a separator, converting each
++    item with ``item_type``.
++
++    :param item_type: The type used to convert each item. Defaults to
++        :data:`STRING`.
++    :param separator: The string to split on. Defaults to ``","``.
++    """
++
++    name = "list"
++
++    def __init__(
++        self,
++        item_type: ParamType[t.Any] | type[t.Any] | None = None,
++        separator: str = ",",
++    ) -> None:
++        if not separator:
++            raise ValueError("separator must not be empty.")
++
++        self.item_type: ParamType[t.Any] = (
++            STRING if item_type is None else convert_type(item_type)
++        )
++        self.separator = separator
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> list[t.Any]:
++        if isinstance(value, (list, tuple)):
++            items = list(value)
++        else:
++            items = [part.strip() for part in str(value).split(self.separator)]
++            items = [item for item in items if item != ""]
++
++        return [self.item_type(item, param, ctx) for item in items]
++
++    def __repr__(self) -> str:
++        return f"CommaSeparated({self.item_type!r})"
++
++
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]
+     default: str

@@ -1,0 +1,11 @@
+[
+  "tests/test_comma_separated.py::test_splits_on_commas",
+  "tests/test_comma_separated.py::test_strips_whitespace_and_drops_empty_items",
+  "tests/test_comma_separated.py::test_item_type_converts_each_item",
+  "tests/test_comma_separated.py::test_invalid_item_fails_with_usage_error",
+  "tests/test_comma_separated.py::test_custom_separator",
+  "tests/test_comma_separated.py::test_empty_string_gives_empty_list",
+  "tests/test_comma_separated.py::test_list_default_is_converted",
+  "tests/test_comma_separated.py::test_empty_separator_is_rejected",
+  "tests/test_comma_separated.py::test_exported_from_package"
+]
