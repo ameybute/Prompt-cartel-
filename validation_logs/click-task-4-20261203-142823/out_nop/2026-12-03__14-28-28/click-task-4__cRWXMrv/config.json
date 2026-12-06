@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Amey\\OneDrive\\Desktop\\Prompt-cartel-\\tasks\\click-task-4"
+    },
+    "trial_name": "click-task-4__cRWXMrv",
+    "trials_dir": "C:\\Users\\Amey\\OneDrive\\Desktop\\Prompt-cartel-\\validation_logs\\click-task-4-20261203-142823\\out_nop\\2026-12-03__14-28-28",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9ff27271-808b-4c36-9ef3-21a1d499fe4a"
+}

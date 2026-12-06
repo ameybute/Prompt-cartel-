@@ -1,0 +1,225 @@
+ll be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+src/click/__init__.py:144: AttributeError
+__________________________ test_type_name_and_export ___________________________
+
+    def test_type_name_and_export():
+>       assert click.Duration().name == "duration"
+               ^^^^^^^^^^^^^^
+
+tests/test_duration.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+src/click/__init__.py:144: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_duration.py::test_valid_durations[1h30m-expected0] - Attrib...
+FAILED tests/test_duration.py::test_valid_durations[90s-expected1] - Attribut...
+FAILED tests/test_duration.py::test_valid_durations[2d-expected2] - Attribute...
+FAILED tests/test_duration.py::test_valid_durations[500ms-expected3] - Attrib...
+FAILED tests/test_duration.py::test_valid_durations[1d2h3m4s5ms-expected4] - ...
+FAILED tests/test_duration.py::test_valid_durations[30m1h-expected5] - Attrib...
+FAILED tests/test_duration.py::test_valid_durations[1h 30m-expected6] - Attri...
+FAILED tests/test_duration.py::test_valid_durations[  15m  -expected7] - Attr...
+FAILED tests/test_duration.py::test_valid_durations[1H30M-expected8] - Attrib...
+FAILED tests/test_duration.py::test_valid_durations[0s-expected9] - Attribute...
+FAILED tests/test_duration.py::test_invalid_durations_fail_with_usage_error[]
+FAILED tests/test_duration.py::test_invalid_durations_fail_with_usage_error[abc]
+FAILED tests/test_duration.py::test_invalid_durations_fail_with_usage_error[1x]
+FAILED tests/test_duration.py::test_invalid_durations_fail_with_usage_error[h]
+FAILED tests/test_duration.py::test_invalid_durations_fail_with_usage_error[10]
+FAILED tests/test_duration.py::test_invalid_durations_fail_with_usage_error[1h1h]
+FAILED tests/test_duration.py::test_invalid_durations_fail_with_usage_error[-5s]
+FAILED tests/test_duration.py::test_invalid_durations_fail_with_usage_error[1.5h]
+FAILED tests/test_duration.py::test_invalid_durations_fail_with_usage_error[1h30]
+FAILED tests/test_duration.py::test_timedelta_default_passes_through - Attrib...
+FAILED tests/test_duration.py::test_string_default_is_converted - AttributeEr...
+FAILED tests/test_duration.py::test_type_name_and_export - AttributeError: Du...
+22 failed in 0.13s
+
+7m-38;5;91m]
+PASSED tests/test_utils/test_style.py::test_styling[styles60-\x1b[27m-[1mx y]
+PASSED tests/test_utils/test_style.py::test_styling[styles60-\x1b[27m-p\xeache \U0001f351]
+PASSED tests/test_utils/test_style.py::test_styling[styles60-\x1b[27m-x\ny]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-x y]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-38;5;91m]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-[1mx y]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-p\xeache \U0001f351]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-x\ny]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-x y]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-38;5;91m]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-[1mx y]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-p\xeache \U0001f351]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-x\ny]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-x y]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-38;5;91m]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-[1mx y]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-p\xeache \U0001f351]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-x\ny]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[banana-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[banana-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[BLACK-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[BLACK-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[red-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[red-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[True-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[True-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[False-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[False-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-1-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-1-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[256-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[256-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[0.0-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[0.0-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value9-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value9-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value10-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value10-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-bg]
+PASSED tests/test_utils/test_style.py::test_unstyle_exception_message
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:2:255:0:0mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:5:200mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[<0;1;1Mx y\x1b[<0;1;1m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[0 qx y-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[x\x1b[3~y-xy]
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.68s
+
+feature tests passed: 0/22

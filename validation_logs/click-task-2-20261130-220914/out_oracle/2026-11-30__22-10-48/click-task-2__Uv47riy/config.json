@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Amey\\OneDrive\\Desktop\\Prompt-cartel-\\tasks\\click-task-2"
+    },
+    "trial_name": "click-task-2__Uv47riy",
+    "trials_dir": "C:\\Users\\Amey\\OneDrive\\Desktop\\Prompt-cartel-\\validation_logs\\click-task-2-20261130-220914\\out_oracle\\2026-11-30__22-10-48",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f7e1949e-6ac9-4e06-a437-952f0e5d2083"
+}

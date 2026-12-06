@@ -1,0 +1,219 @@
+.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+
+src/click/core.py:3004: TypeError
+________________________ test_unknown_names_are_ignored ________________________
+
+    def test_unknown_names_are_ignored():
+        @click.command()
+>       @click.option("--a", conflicts_with=["does_not_exist"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_conflicts_with.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7bea8f5e7350>
+param_decls = ('--a',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'conflicts_with': ['does_not_exist']}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+
+src/click/core.py:3004: TypeError
+_________________ test_check_is_skipped_for_resilient_parsing __________________
+
+    def test_check_is_skipped_for_resilient_parsing():
+>       cli = make_cli()
+              ^^^^^^^^^^
+
+tests/test_conflicts_with.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_conflicts_with.py:7: in make_cli
+    @click.option("--json", "as_json", is_flag=True, conflicts_with=["as_yaml"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7bea8f5e4b90>
+param_decls = ('--json', 'as_json'), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'conflicts_with': ['as_yaml']}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_conflicts_with.py::test_conflicting_options_fail_in_either_order
+FAILED tests/test_conflicts_with.py::test_each_option_alone_is_fine - TypeErr...
+FAILED tests/test_conflicts_with.py::test_neither_option_is_fine - TypeError:...
+FAILED tests/test_conflicts_with.py::test_values_from_environment_do_not_conflict
+FAILED tests/test_conflicts_with.py::test_defaults_do_not_conflict - TypeErro...
+FAILED tests/test_conflicts_with.py::test_multiple_conflicts_are_all_checked
+FAILED tests/test_conflicts_with.py::test_attribute_is_stored_as_tuple - Type...
+FAILED tests/test_conflicts_with.py::test_unknown_names_are_ignored - TypeErr...
+FAILED tests/test_conflicts_with.py::test_check_is_skipped_for_resilient_parsing
+9 failed in 0.69s
+
+m-38;5;91m]
+PASSED tests/test_utils/test_style.py::test_styling[styles60-\x1b[27m-[1mx y]
+PASSED tests/test_utils/test_style.py::test_styling[styles60-\x1b[27m-p\xeache \U0001f351]
+PASSED tests/test_utils/test_style.py::test_styling[styles60-\x1b[27m-x\ny]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-x y]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-38;5;91m]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-[1mx y]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-p\xeache \U0001f351]
+PASSED tests/test_utils/test_style.py::test_styling[styles61-\x1b[29m-x\ny]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-x y]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-38;5;91m]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-[1mx y]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-p\xeache \U0001f351]
+PASSED tests/test_utils/test_style.py::test_styling[styles62-\x1b[30m-x\ny]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-x y]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-38;5;91m]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-[1mx y]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-p\xeache \U0001f351]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-x\ny]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[banana-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[banana-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[BLACK-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[BLACK-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[red-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[red-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[True-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[True-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[False-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[False-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-1-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-1-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[256-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[256-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[0.0-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[0.0-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value9-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value9-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value10-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value10-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-bg]
+PASSED tests/test_utils/test_style.py::test_unstyle_exception_message
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:2:255:0:0mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:5:200mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[<0;1;1Mx y\x1b[<0;1;1m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[0 qx y-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[x\x1b[3~y-xy]
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 10.70s
+
+feature tests passed: 0/9

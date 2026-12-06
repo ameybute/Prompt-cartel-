@@ -1,0 +1,28 @@
+$ C:\Users\Amey\AppData\Local\Python\pythoncore-3.13-64\python.exe -m harbor.cli.main run -p C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\tasks\click-task-1 -a oracle -k 1 -o C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\validation_logs\click-task-1-20261206-150827\out_oracle --no-delete -y
+  1/1 Mean: 1.000 ---------------------------------------- 0:00:21 0:00:00
+adhoc • oracle
++-----------------------------+
+| Trials | Exceptions |  Mean |
+|--------+------------+-------|
+|      1 |          0 | 1.000 |
++-----------------------------+
+
++----------------+
+| Reward | Count |
+|--------+-------|
+| 1.0    |     1 |
++----------------+
+
+Job Info
+Total runtime: 21s
+Results written to 
+C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\validation_logs\click-task-1-2026
+1206-150827\out_oracle\2026-12-06__15-10-04\result.json
+Inspect results by running `harbor view 
+C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\validation_logs\click-task-1-2026
+1206-150827\out_oracle`
+Share results by running `harbor upload 
+C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\validation_logs\click-task-1-2026
+1206-150827\out_oracle\2026-12-06__15-10-04`
+
+
