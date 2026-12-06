@@ -1,0 +1,104 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d700aff 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1750,6 +1750,9 @@ class Group(Command):
+         #: The registered subcommands by their exported names.
+         self.commands = commands
+ 
++        #: Maps each alias to the name of the command it points to.
++        self.aliases: dict[str, str] = {}
++
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+ 
+@@ -1800,16 +1803,40 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    def add_command(
++        self,
++        cmd: Command,
++        name: str | None = None,
++        aliases: cabc.Iterable[str] | None = None,
++    ) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
++
++        :param aliases: Extra names that invoke the same command. An alias
++            may not clash with an existing command name or alias, otherwise a
++            :exc:`ValueError` is raised. Aliases are not listed as separate
++            commands: help shows them next to the command, as ``name (alias)``.
+         """
+         name = name or cmd.name
+         if name is None:
+             raise TypeError("Command has no name.")
++
++        alias_list = list(aliases or ())
++        seen = {name}
++
++        for alias in alias_list:
++            if alias in seen or alias in self.commands:
++                raise ValueError(f"The alias {alias!r} is already in use.")
++
++            seen.add(alias)
++
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
+ 
++        for alias in alias_list:
++            self.commands[alias] = cmd
++            self.aliases[alias] = name
++
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+ 
+@@ -1849,9 +1876,11 @@ class Group(Command):
+         if self.command_class and kwargs.get("cls") is None:
+             kwargs["cls"] = self.command_class
+ 
++        aliases = kwargs.pop("aliases", None)
++
+         def decorator(f: t.Callable[..., t.Any]) -> Command:
+             cmd: Command = command(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1963,8 +1992,9 @@ class Group(Command):
+         return self.commands.get(cmd_name)
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+-        """Returns a list of subcommand names in the order they should appear."""
+-        return sorted(self.commands)
++        """Returns a list of subcommand names in the order they should appear.
++        Aliases are not included."""
++        return sorted(name for name in self.commands if name not in self.aliases)
+ 
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:
+         rv = super().collect_usage_pieces(ctx)
+@@ -1990,14 +2020,20 @@ class Group(Command):
+ 
+             commands.append((subcommand, cmd))
+ 
++        def label(subcommand: str) -> str:
++            names = [a for a, target in self.aliases.items() if target == subcommand]
++            if not names:
++                return subcommand
++            return f"{subcommand} ({', '.join(names)})"
++
+         # allow for 3 times the default spacing
+         if len(commands):
+-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
++            limit = formatter.width - 6 - max(len(label(cmd[0])) for cmd in commands)
+ 
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                rows.append((label(subcommand), help))
+ 
+             if rows:
+                 with formatter.section(_("Commands")):

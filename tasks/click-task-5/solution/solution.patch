@@ -1,0 +1,63 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..32b065b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2352,12 +2352,22 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        min_count: int | None = None,
++        max_count: int | None = None,
+     ) -> None:
++        if (min_count is not None or max_count is not None) and not multiple:
++            raise TypeError("'min_count' and 'max_count' require 'multiple=True'.")
++
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )
+         self.type: types.ParamType[t.Any] = types.convert_type(type, default)
+ 
++        #: The fewest values a ``multiple`` option may end up with.
++        self.min_count = min_count
++        #: The most values a ``multiple`` option may end up with.
++        self.max_count = max_count
++
+         # Default nargs to what the type tells us if we have that
+         # information available.
+         if nargs is None:
+@@ -3692,7 +3702,34 @@ class Option(Parameter):
+             return value
+ 
+         # in the normal case, rely on Parameter.process_value
+-        return super().process_value(ctx, value)
++        value = super().process_value(ctx, value)
++
++        if self.multiple and not ctx.resilient_parsing:
++            count = len(value) if value is not None else 0
++
++            if self.min_count is not None and count < self.min_count:
++                raise BadParameter(
++                    ngettext(
++                        "at least {n} value is required (got {count}).",
++                        "at least {n} values are required (got {count}).",
++                        self.min_count,
++                    ).format(n=self.min_count, count=count),
++                    ctx=ctx,
++                    param=self,
++                )
++
++            if self.max_count is not None and count > self.max_count:
++                raise BadParameter(
++                    ngettext(
++                        "at most {n} value is allowed (got {count}).",
++                        "at most {n} values are allowed (got {count}).",
++                        self.max_count,
++                    ).format(n=self.max_count, count=count),
++                    ctx=ctx,
++                    param=self,
++                )
++
++        return value
+ 
+ 
+ class Argument(Parameter):

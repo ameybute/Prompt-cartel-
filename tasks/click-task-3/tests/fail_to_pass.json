@@ -1,0 +1,10 @@
+[
+  "tests/test_command_aliases.py::test_add_command_accepts_aliases",
+  "tests/test_command_aliases.py::test_alias_clashing_with_a_command_name_is_rejected",
+  "tests/test_command_aliases.py::test_alias_clashing_with_another_alias_is_rejected",
+  "tests/test_command_aliases.py::test_alias_equal_to_own_name_or_repeated_is_rejected",
+  "tests/test_command_aliases.py::test_alias_runs_the_command",
+  "tests/test_command_aliases.py::test_help_shows_aliases_next_to_the_command",
+  "tests/test_command_aliases.py::test_list_commands_excludes_aliases",
+  "tests/test_command_aliases.py::test_unknown_command_still_fails"
+]

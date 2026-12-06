@@ -1,0 +1,11 @@
+[
+  "tests/test_conflicts_with.py::test_attribute_is_stored_as_tuple",
+  "tests/test_conflicts_with.py::test_check_is_skipped_for_resilient_parsing",
+  "tests/test_conflicts_with.py::test_conflicting_options_fail_in_either_order",
+  "tests/test_conflicts_with.py::test_defaults_do_not_conflict",
+  "tests/test_conflicts_with.py::test_each_option_alone_is_fine",
+  "tests/test_conflicts_with.py::test_multiple_conflicts_are_all_checked",
+  "tests/test_conflicts_with.py::test_neither_option_is_fine",
+  "tests/test_conflicts_with.py::test_unknown_names_are_ignored",
+  "tests/test_conflicts_with.py::test_values_from_environment_do_not_conflict"
+]

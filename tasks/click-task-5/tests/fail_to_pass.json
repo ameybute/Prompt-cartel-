@@ -1,0 +1,9 @@
+[
+  "tests/test_option_counts.py::test_attributes_are_stored",
+  "tests/test_option_counts.py::test_default_values_are_counted",
+  "tests/test_option_counts.py::test_limits_are_skipped_for_resilient_parsing",
+  "tests/test_option_counts.py::test_singular_wording",
+  "tests/test_option_counts.py::test_too_few_values_fail",
+  "tests/test_option_counts.py::test_too_many_values_fail",
+  "tests/test_option_counts.py::test_values_within_the_limits_are_accepted"
+]
