@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Amey\\OneDrive\\Desktop\\Prompt-cartel-\\tasks\\click-task-3"
+    },
+    "trial_name": "click-task-3__mwe2tfF",
+    "trials_dir": "C:\\Users\\Amey\\OneDrive\\Desktop\\Prompt-cartel-\\validation_logs\\click-task-3-20261206-151130\\out_nop\\2026-12-06__15-11-31",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5efa263b-2dbe-4808-b154-29f14a9d522d"
+}

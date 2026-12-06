@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-03__14-32-07",
+    "jobs_dir": "C:\\Users\\Amey\\OneDrive\\Desktop\\Prompt-cartel-\\validation_logs\\click-task-5-20261203-143056\\out_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\Amey\\OneDrive\\Desktop\\Prompt-cartel-\\tasks\\click-task-5"
+        }
+    ]
+}

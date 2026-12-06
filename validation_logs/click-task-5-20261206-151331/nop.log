@@ -1,0 +1,28 @@
+$ C:\Users\Amey\AppData\Local\Python\pythoncore-3.13-64\python.exe -m harbor.cli.main run -p C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\tasks\click-task-5 -a nop -k 1 -o C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\validation_logs\click-task-5-20261206-151331\out_nop --no-delete -y
+  1/1 Mean: 0.000 ---------------------------------------- 0:00:21 0:00:00
+adhoc • nop
++-----------------------------+
+| Trials | Exceptions |  Mean |
+|--------+------------+-------|
+|      1 |          0 | 0.000 |
++-----------------------------+
+
++----------------+
+| Reward | Count |
+|--------+-------|
+| 0.0    |     1 |
++----------------+
+
+Job Info
+Total runtime: 22s
+Results written to 
+C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\validation_logs\click-task-5-2026
+1206-151331\out_nop\2026-12-06__15-13-32\result.json
+Inspect results by running `harbor view 
+C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\validation_logs\click-task-5-2026
+1206-151331\out_nop`
+Share results by running `harbor upload 
+C:\Users\Amey\OneDrive\Desktop\Prompt-cartel-\validation_logs\click-task-5-2026
+1206-151331\out_nop\2026-12-06__15-13-32`
+
+
